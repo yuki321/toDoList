@@ -168,13 +168,14 @@ public class UserUpdateService implements UserUpdateServiceIF {
 	public User savePassword(final User user, final String newPassword) {
 		
 		Logger.log(this.getClass().getSimpleName(), "savePassword: パスワード変更処理開始");
-		String sql = "SELECT user_name, email, role FROM users WHERE id=?";
+		String sql = "SELECT user_name, email, role, s3_image_url FROM users WHERE id=?";
 		Map<String, Object> getMap = jdbc.queryForMap(sql, user.getId());
 
 		user.setUserName((String)getMap.get("user_name"));
 		user.setEmail((String)getMap.get("email"));
 		user.setPassword(passwordEncoder.encode(newPassword));
 		user.setRole((String)getMap.get("role"));
+		user.setS3ImageUrl((String)getMap.get("s3_image_url"));
 		user.setUpdatedAt(LocalDateTime.now());
 		
 		return userRepository.save(user);
