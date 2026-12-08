@@ -39,7 +39,7 @@ public class PasswordResetTokenRepository implements PasswordResetTokenRepositor
 	@Override
 	public List<Map<String, Object>> findAllTokenHash() throws DataAccessException {
 		Logger.log(this.getClass().getSimpleName(), "findAllTokenHash: すべてのパスワードリセットトークンを取得。");
-		final String sql = "SELECT * FROM password_reset_tokens";
+		final String sql = "SELECT email, token_hash, expires_at FROM password_reset_tokens";
 		return jdbc.queryForList(sql);
 	}
 	
