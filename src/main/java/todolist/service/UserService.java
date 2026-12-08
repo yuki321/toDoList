@@ -100,7 +100,7 @@ public class UserService implements UserServiceIF {
 		 * 1.クエリを実行
 		 * 2.クエリ実行結果をモデルに詰める
 		 */
-    	String sql = "SELECT * FROM users "
+    	String sql = "SELECT id, user_name, email, role, created_at, updated_at FROM users "
     			+ "WHERE user_name LIKE ? AND email LIKE ? AND role LIKE ? "
     			+ "ORDER BY role ASC, updated_at DESC ";
 
