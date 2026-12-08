@@ -33,7 +33,8 @@ public class ToDoRepository implements ToDoRepositoryIF {
 		
 		Logger.log(this.getClass().getSimpleName(), "findAllToDo: ToDoのデータ全件取得処理");
 		final String userName = userDetails.getUsername();
-		final String sql = "SELECT * FROM todo t INNER JOIN users u ON t.user_id = u.id "
+		final String sql = "SELECT u.id, content, memo, deadline, priority FROM todo t "
+				+ "INNER JOIN users u ON t.user_id = u.id "
 				+ "WHERE u.user_name=? and t.status = 1 ORDER BY t.priority ASC";
 		
 		// ToDoテーブルのデータを全件取得
