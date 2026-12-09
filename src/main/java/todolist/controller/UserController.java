@@ -516,7 +516,7 @@ public class UserController {
 	 * @throws Exception
 	 */
 	@PostMapping("/user/{id}/presigned-url")
-	public ResponseEntity<PresignedUrlResponse> getPresignedUrl(@RequestParam final Long userId,
+	public ResponseEntity<PresignedUrlResponse> getPresignedUrl(@PathVariable("id") final Long userId,
 			@RequestParam("file") final MultipartFile file, 
 			final RedirectAttributes redirectAttributes) {
 		
