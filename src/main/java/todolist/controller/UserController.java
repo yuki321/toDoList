@@ -1,6 +1,7 @@
 package todolist.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -525,9 +526,18 @@ public class UserController {
 		try {
 			response = userScenario.generateUploadUrl(userId, file.getOriginalFilename(), file.getContentType());
 	        Logger.log(CLASS_NAME, "uploadProfileImage: プロフィール画像のアップロード処理が完了しました。");
+	        
+	    }catch (IllegalArgumentException e) {
+	        // バリデーション違反や許可されていないファイル形式などの場合
+	        Logger.log(CLASS_NAME, "[Warn] uploadProfileImage: 不正なリクエスト - プロフィール画像のアップロード中にエラーが発生しました。" + e.getMessage());
+	        return ResponseEntity.badRequest()
+	                .body(new PresignedUrlResponse(null, null));
+
 	    } catch (Exception e) {
-	    	Logger.log(CLASS_NAME, "[Error] uploadProfileImage: プロフィール画像のアップロード中にエラーが発生しました。" + e.getMessage());
-	    	redirectAttributes.addFlashAttribute("errorMessage", "プロフィール画像のアップロード中にエラーが発生しました: " + e.getMessage());
+	        // 想定外のシステムエラー（S3連携失敗など）
+	        Logger.log(CLASS_NAME, "[Error] uploadProfileImage: プロフィール画像のアップロード中にエラーが発生しました。" + e.getMessage());
+	        return ResponseEntity.internalServerError()
+	                .body(new PresignedUrlResponse(null, null));
 	    }
 	    
 		return ResponseEntity.ok(response);
