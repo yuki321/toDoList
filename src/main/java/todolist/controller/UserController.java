@@ -527,6 +527,7 @@ public class UserController {
 			response = userScenario.generateUploadUrl(userId, file.getOriginalFilename(), file.getContentType());
 	        Logger.log(CLASS_NAME, "uploadProfileImage: プロフィール画像のアップロード処理が完了しました。");
 	        
+	        return ResponseEntity.ok(response);
 	    }catch (IllegalArgumentException e) {
 	        // バリデーション違反や許可されていないファイル形式などの場合
 	        Logger.log(CLASS_NAME, "[Warn] uploadProfileImage: 不正なリクエスト - プロフィール画像のアップロード中にエラーが発生しました。" + e.getMessage());
@@ -539,8 +540,6 @@ public class UserController {
 	        return ResponseEntity.internalServerError()
 	                .body(new PresignedUrlResponse(null, null));
 	    }
-	    
-		return ResponseEntity.ok(response);
 	}
 	
 	
