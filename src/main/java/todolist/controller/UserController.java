@@ -446,7 +446,8 @@ public class UserController {
 				// 操作ログ
 				managementConsoleOperationRepository.insertOperationLog(OperationType.CSV_UPLOAD.name(), userDetails.getUsername(), "[失敗]CSVアップロード");
 	        	
-	        	redirectAttributes.addFlashAttribute("CSV_errors", errors);	        	
+	        	redirectAttributes.addFlashAttribute("CSV_errors", errors);
+	            return "redirect:/api/users/user?page=0";
 	        }
 	        
 	    } catch (Exception e) {
@@ -455,6 +456,8 @@ public class UserController {
 			managementConsoleOperationRepository.insertOperationLog(OperationType.CSV_UPLOAD.name(), userDetails.getUsername(), "[失敗]CSVアップロード");
 	    	
 	    	redirectAttributes.addFlashAttribute("errorMessage", "CSVファイルのインポート中にエラーが発生しました: " + e.getMessage());
+	    	
+	        return "redirect:/api/users/user?page=0";
 	    }
 	    
 	    Logger.log(CLASS_NAME, "uploadCsvFile: CSVファイルのアップロード処理が完了しました。");
