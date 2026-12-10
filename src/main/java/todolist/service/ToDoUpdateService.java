@@ -5,7 +5,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import exception.ToDoOperationException;
+import todolist.exception.ToDoOperationException;
 import todolist.common.Logger;
 import todolist.entity.ToDo;
 import todolist.repository.ToDoRepositoryIF;

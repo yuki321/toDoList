@@ -1,4 +1,4 @@
-package exception;
+package todolist.exception;
 
 public class ToDoOperationException extends RuntimeException {
 	

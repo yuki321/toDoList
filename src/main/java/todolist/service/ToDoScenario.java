@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
-import exception.ToDoOperationException;
+import todolist.exception.ToDoOperationException;
 import todolist.common.Logger;
 import todolist.entity.PasswordChange;
 import todolist.entity.ToDo;
