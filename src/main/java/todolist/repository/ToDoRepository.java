@@ -33,7 +33,7 @@ public class ToDoRepository implements ToDoRepositoryIF {
 		
 		Logger.log(this.getClass().getSimpleName(), "findAllToDo: ToDoのデータ全件取得処理");
 		final String userName = userDetails.getUsername();
-		final String sql = "SELECT u.id, content, memo, deadline, priority FROM todo t "
+		final String sql = "SELECT * FROM todo t "
 				+ "INNER JOIN users u ON t.user_id = u.id "
 				+ "WHERE u.user_name=? and t.status = 1 ORDER BY t.priority ASC";
 		
@@ -52,7 +52,7 @@ public class ToDoRepository implements ToDoRepositoryIF {
 		
 		Logger.log(this.getClass().getSimpleName(), "findAllCompletedToDo: 完了済みToDoデータの取得処理");
 		final String userName = userDetails.getUsername();
-		final String sql = "SELECT u.id, content, memo, deadline, priority FROM todo t "
+		final String sql = "SELECT * FROM todo t "
 				+ "INNER JOIN users u ON t.user_id = u.id "
 				+ "WHERE u.user_name=? and t.status = 2 ORDER BY t.priority ASC";
 		
