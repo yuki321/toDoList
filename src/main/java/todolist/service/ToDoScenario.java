@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
+import exception.ToDoOperationException;
 import todolist.common.Logger;
 import todolist.entity.PasswordChange;
 import todolist.entity.ToDo;
@@ -234,6 +235,9 @@ public class ToDoScenario {
 			
 			return "redirect:/";
 		}catch(IllegalArgumentException e) {
+			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: パスワード変更処理失敗");
+			return "redirect:/";
+		}catch(ToDoOperationException e) {
 			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: パスワード変更処理失敗");
 			return "redirect:/";
 		}

@@ -15,12 +15,14 @@ import java.util.Map;
 
 import org.apache.commons.io.ByteOrderMark;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import exception.ToDoOperationException;
 import todolist.common.Logger;
 import todolist.entity.CSV;
 import todolist.entity.User;
@@ -154,7 +156,12 @@ public class UserUpdateService implements UserUpdateServiceIF {
 			throw new IllegalArgumentException("ユーザーが存在しません");
 		}
 		
-		userRepository.deleteById(id);
+		try {
+			userRepository.deleteById(id);
+		}catch(DataAccessException e) {
+			Logger.log(this.getClass().getSimpleName(), "[Error] deleteUser: ユーザー削除処理失敗");
+			throw new ToDoOperationException("ユーザー削除処理に失敗しました。", e);
+		}
 	}
 	
 	/**

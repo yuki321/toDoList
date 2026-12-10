@@ -211,7 +211,13 @@ public class UserController {
 			// 操作ログ
 			managementConsoleOperationRepository.insertOperationLog(OperationType.EDIT_BUTTON.name(), userDetails.getUsername(), "編集ボタン押下");
 			
-			return "redirect:/api/users/user?page=0";
+			throw e;
+		}catch(Exception e) {
+			Logger.log(CLASS_NAME, "[Error] getUserById: ユーザー詳細表示中にエラーが発生しました。" + e.getMessage());
+			// 操作ログ
+			managementConsoleOperationRepository.insertOperationLog(OperationType.EDIT_BUTTON.name(), userDetails.getUsername(), "編集ボタン押下");
+			
+			throw e;
 		}
 		
 	}

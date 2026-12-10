@@ -5,6 +5,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import exception.ToDoOperationException;
 import todolist.common.Logger;
 import todolist.entity.ToDo;
 import todolist.repository.ToDoRepositoryIF;
@@ -28,7 +29,13 @@ public class ToDoUpdateService implements ToDoUpdateServiceIF {
 	@Override
 	public boolean completeTask(final ToDo todo) throws DataAccessException {
 		Logger.log(this.getClass().getSimpleName(), "completeTask: タスク完了処理");
-		return toDoRepository.completeTask(todo) > 0;
+		
+		try {
+			return toDoRepository.completeTask(todo) > 0;
+		}catch(DataAccessException e) {
+			Logger.log(this.getClass().getSimpleName(), "[Error] completeTask: タスク完了処理失敗");
+			throw new ToDoOperationException("タスク完了処理に失敗しました。", e);
+		}
 	}
 	
 
@@ -41,7 +48,13 @@ public class ToDoUpdateService implements ToDoUpdateServiceIF {
 	@Override
 	public boolean undoCompletedTask(final ToDo todo) throws DataAccessException {
 		Logger.log(this.getClass().getSimpleName(), "undoCompletedTask: タスク完了取消処理");
-		return toDoRepository.undoCompletedTask(todo) > 0;
+		
+		try {
+			return toDoRepository.undoCompletedTask(todo) > 0;			
+		}catch(DataAccessException e) {
+			Logger.log(this.getClass().getSimpleName(), "[Error] undoCompletedTask: タスク完了取消処理失敗");
+			throw new ToDoOperationException("タスク完了取消処理に失敗しました。", e);
+		}
 	}
 	
 	
@@ -53,7 +66,13 @@ public class ToDoUpdateService implements ToDoUpdateServiceIF {
 	@Override
 	public boolean insertRecord(final ToDo todo) {
 		Logger.log(this.getClass().getSimpleName(), "insertRecord: ToDo作成処理");
-		return toDoRepository.insertRecord(todo) > 0;
+		
+		try {
+			return toDoRepository.insertRecord(todo) > 0;
+		}catch(DataAccessException e) {
+			Logger.log(this.getClass().getSimpleName(), "[Error] insertRecord: ToDo作成処理失敗");
+			throw new ToDoOperationException("ToDo作成処理に失敗しました。", e);
+		}
 	}
 	
 
@@ -64,9 +83,17 @@ public class ToDoUpdateService implements ToDoUpdateServiceIF {
 	 * @throws DataAccessException
 	 */
 	@Override
-	public boolean updateRecord(final ToDo todo) throws DataAccessException {
+	public boolean updateRecord(final ToDo todo) {
 		Logger.log(this.getClass().getSimpleName(), "updateRecord: ToDo編集処理");
-		return toDoRepository.updateRecord(todo) > 0;
+		
+		try {
+			return toDoRepository.updateRecord(todo) > 0;
+		}catch(DataAccessException e) {
+			Logger.log(this.getClass().getSimpleName(), "[Error] updateRecord: ToDo編集処理失敗");
+			throw new ToDoOperationException("ToDo編集処理に失敗しました。", e);
+		}
+		
+		
 	}
 	
 	/**
@@ -76,9 +103,15 @@ public class ToDoUpdateService implements ToDoUpdateServiceIF {
 	 * @throws DataAccessException
 	 */
 	@Override
-	public boolean deleteRecord(final Long id) throws DataAccessException {
+	public boolean deleteRecord(final Long id) {
 		Logger.log(this.getClass().getSimpleName(), "deleteRecord: ToDo削除処理");
-		return toDoRepository.deleteRecord(id) > 0;
+		
+		try {
+			return toDoRepository.deleteRecord(id) > 0;
+		}catch(DataAccessException e) {
+			Logger.log(this.getClass().getSimpleName(), "[Error] deleteRecord: ToDo削除処理失敗");
+			throw new ToDoOperationException("ToDo削除処理に失敗しました。", e);
+		}
 	}
 		
 	

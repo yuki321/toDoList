@@ -1,6 +1,7 @@
 package todolist.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import exception.ToDoOperationException;
 import todolist.common.Logger;
 import jakarta.validation.Valid;
 import todolist.entity.PasswordChange;
@@ -60,9 +62,19 @@ public class ToDoController {
 			final Model model){
 		
 		Logger.log(CLASS_NAME, "getAllToDo: タスク全件取得");
-		toDoScenario.getAllToDoData(userDetails, model);
 		
-		return "index";
+		try {
+			toDoScenario.getAllToDoData(userDetails, model);
+			return "index";
+			
+		}catch(IllegalArgumentException e) {
+			Logger.log(CLASS_NAME, e + " [Error] getAllToDo: タスク全件取得処理失敗");
+			throw new IllegalArgumentException("タスク全件取得処理に失敗しました。", e);
+		}catch(ToDoOperationException e) {
+			Logger.log(CLASS_NAME, e + " [Error] getAllToDo: タスク全件取得処理失敗");
+			throw new ToDoOperationException("タスク全件取得処理に失敗しました。", e);
+		}
+		
 	}
 	
 	
@@ -106,7 +118,15 @@ public class ToDoController {
 		
 		Logger.log(CLASS_NAME, "undoCompletedTask: タスク完了の取り消し処理開始");
 		
-		return toDoScenario.undoCompletedTask(todo, userDetails, model);
+		try {
+			return toDoScenario.undoCompletedTask(todo, userDetails, model);
+		}catch(IllegalArgumentException e) {
+			Logger.log(CLASS_NAME, e + " [Error] undoCompletedTask: タスク完了の取り消し処理失敗");
+			throw new IllegalArgumentException("タスク完了の取り消し処理に失敗しました。", e);
+		}catch(ToDoOperationException e) {
+			Logger.log(CLASS_NAME, e + " [Error] undoCompletedTask: タスク完了の取り消し処理失敗");
+			throw new ToDoOperationException("タスク完了の取り消し処理に失敗しました。", e);
+		}
 	}
 	
 	
@@ -121,6 +141,7 @@ public class ToDoController {
 			@PathVariable final Long id, 
 			final Model model){
 		
+		Logger.log(CLASS_NAME, "getOthers: ユーザー編集画面へ遷移");
 		return toDoScenario.getOthers(userDetails, id, model);
 	}
 	
@@ -168,7 +189,18 @@ public class ToDoController {
 			final Model model
 			) {
 		
-		return toDoScenario.changePasswordFromToDo(user, passwordChange, bindingResult, model);
+		Logger.log(CLASS_NAME, "changePasswordFromToDo: パスワード変更処理開始");
+		
+		try {
+			return toDoScenario.changePasswordFromToDo(user, passwordChange, bindingResult, model);
+		}catch(IllegalArgumentException e) {
+			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: パスワード変更処理失敗");
+			throw new IllegalArgumentException("パスワード変更処理に失敗しました。", e);
+		}catch(DataAccessException e) {
+			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: パスワード変更処理失敗");
+			throw new ToDoOperationException("パスワード変更処理に失敗しました。", e);
+		}
+		
 	}
 	
 	
@@ -188,8 +220,11 @@ public class ToDoController {
             return "redirect:/login";
         } catch (IllegalArgumentException e) {
         	Logger.log(CLASS_NAME, e + " [Error] deleteUserAccount: ユーザーアカウント削除処理失敗");
-        	return "redirect:/api/users/user?page=0";
-        }
+        	throw new IllegalArgumentException("ユーザーアカウント削除処理に失敗しました。", e);
+        }catch(DataAccessException e) {
+			Logger.log(CLASS_NAME, e + " [Error] deleteUserAccount: ユーザーアカウント削除処理失敗");
+			throw new ToDoOperationException("ユーザーアカウント削除処理に失敗しました。", e);
+		}
     }
 	
 
@@ -206,8 +241,19 @@ public class ToDoController {
 			final BindingResult bindingResult,
 			@AuthenticationPrincipal final UserDetails userDetails,
 			final Model model) {
+		
+		Logger.log(CLASS_NAME, "createToDo: タスク作成処理開始");
+		
+		try {
+			return toDoScenario.createToDo(todo, bindingResult, userDetails, model);			
+		}catch(IllegalArgumentException e) {
+			Logger.log(CLASS_NAME, e + " [Error] createToDo: タスク作成処理失敗");
+			throw new IllegalArgumentException("タスク作成処理に失敗しました。", e);
+		}catch(ToDoOperationException e) {
+			Logger.log(CLASS_NAME, e + " [Error] createToDo: タスク作成処理失敗");
+			throw new ToDoOperationException("タスク作成処理に失敗しました。", e);
+		}
 				
-		return toDoScenario.createToDo(todo, bindingResult, userDetails, model);
 	}
 	
 
@@ -227,7 +273,18 @@ public class ToDoController {
 			final Model model
 			) {
 		
-		return toDoScenario.editToDo(todo, userDetails, model);
+		Logger.log(CLASS_NAME, "editToDo: タスク編集処理開始");
+		
+		try {
+			return toDoScenario.editToDo(todo, userDetails, model);
+		}catch(IllegalArgumentException e) {
+			Logger.log(CLASS_NAME, e + " [Error] editToDo: タスク編集処理失敗");
+			throw new IllegalArgumentException("タスク編集処理に失敗しました。", e);
+		}catch(ToDoOperationException e) {
+			Logger.log(CLASS_NAME, e + " [Error] editToDo: タスク編集処理失敗");
+			throw new ToDoOperationException("タスク編集処理に失敗しました。", e);
+		}
+		
 	}
 	
 	
@@ -245,7 +302,10 @@ public class ToDoController {
 			return "redirect:/";
 		}catch(IllegalArgumentException e) {
 			Logger.log(CLASS_NAME, e + " [Error] deleteToDo: タスク削除処理失敗");
-			return "redirect:/";
+			throw new IllegalArgumentException("タスク削除処理に失敗しました。", e);
+		}catch(ToDoOperationException e) {
+			Logger.log(CLASS_NAME, e + " [Error] deleteToDo: タスク削除処理失敗");
+			throw new ToDoOperationException("タスク削除処理に失敗しました。", e);
 		}
 		
 	}
