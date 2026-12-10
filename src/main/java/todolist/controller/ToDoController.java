@@ -69,10 +69,14 @@ public class ToDoController {
 			
 		}catch(IllegalArgumentException e) {
 			Logger.log(CLASS_NAME, e + " [Error] getAllToDo: タスク全件取得処理失敗");
-			throw new IllegalArgumentException("タスク全件取得処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク全件取得処理に失敗しました。時間をおいて再度お試しください。");
+
+			return "index";
 		}catch(ToDoOperationException e) {
 			Logger.log(CLASS_NAME, e + " [Error] getAllToDo: タスク全件取得処理失敗");
-			throw new ToDoOperationException("タスク全件取得処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク全件取得処理に失敗しました。時間をおいて再度お試しください。");
+
+			return "index";
 		}
 		
 	}
@@ -122,10 +126,14 @@ public class ToDoController {
 			return toDoScenario.undoCompletedTask(todo, userDetails, model);
 		}catch(IllegalArgumentException e) {
 			Logger.log(CLASS_NAME, e + " [Error] undoCompletedTask: タスク完了の取り消し処理失敗");
-			throw new IllegalArgumentException("タスク完了の取り消し処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク完了の取り消し処理に失敗しました。時間をおいて再度お試しください。");
+			
+			return "index";
 		}catch(ToDoOperationException e) {
 			Logger.log(CLASS_NAME, e + " [Error] undoCompletedTask: タスク完了の取り消し処理失敗");
-			throw new ToDoOperationException("タスク完了の取り消し処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク完了の取り消し処理に失敗しました。時間をおいて再度お試しください。");
+
+			return "index";
 		}
 	}
 	
@@ -194,11 +202,15 @@ public class ToDoController {
 		try {
 			return toDoScenario.changePasswordFromToDo(user, passwordChange, bindingResult, model);
 		}catch(IllegalArgumentException e) {
-			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: パスワード変更処理失敗");
-			throw new IllegalArgumentException("パスワード変更処理に失敗しました。", e);
+			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: 対象ユーザーが存在しません");
+			model.addAttribute("errorMessage", "対象ユーザーが存在しないため、パスワードを変更できません。");
+			
+			return "changePasswordFromToDo";
 		}catch(DataAccessException e) {
 			Logger.log(CLASS_NAME, e + " [Error] changePasswordFromToDo: パスワード変更処理失敗");
-			throw new ToDoOperationException("パスワード変更処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "システムエラーが発生しました。時間をおいて再度お試しください。");
+			
+			return "changePasswordFromToDo";
 		}
 		
 	}
@@ -248,10 +260,14 @@ public class ToDoController {
 			return toDoScenario.createToDo(todo, bindingResult, userDetails, model);			
 		}catch(IllegalArgumentException e) {
 			Logger.log(CLASS_NAME, e + " [Error] createToDo: タスク作成処理失敗");
-			throw new IllegalArgumentException("タスク作成処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク作成処理に失敗しました。時間をおいて再度お試しください。");
+
+			return "/index";
 		}catch(ToDoOperationException e) {
 			Logger.log(CLASS_NAME, e + " [Error] createToDo: タスク作成処理失敗");
-			throw new ToDoOperationException("タスク作成処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク作成処理に失敗しました。時間をおいて再度お試しください。");
+			
+			return "/index";
 		}
 				
 	}
@@ -279,10 +295,14 @@ public class ToDoController {
 			return toDoScenario.editToDo(todo, userDetails, model);
 		}catch(IllegalArgumentException e) {
 			Logger.log(CLASS_NAME, e + " [Error] editToDo: タスク編集処理失敗");
-			throw new IllegalArgumentException("タスク編集処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク編集処理に失敗しました。時間をおいて再度お試しください。");
+			
+			return "index";
 		}catch(ToDoOperationException e) {
 			Logger.log(CLASS_NAME, e + " [Error] editToDo: タスク編集処理失敗");
-			throw new ToDoOperationException("タスク編集処理に失敗しました。", e);
+			model.addAttribute("errorMessage", "タスク編集処理に失敗しました。時間をおいて再度お試しください。");
+			
+			return "index";
 		}
 		
 	}
