@@ -27,7 +27,7 @@ public class ToDoUpdateService implements ToDoUpdateServiceIF {
 	 * @throws DataAccessException
 	 */
 	@Override
-	public boolean completeTask(final ToDo todo) throws DataAccessException {
+	public boolean completeTask(final ToDo todo) {
 		Logger.log(this.getClass().getSimpleName(), "completeTask: タスク完了処理");
 		
 		try {

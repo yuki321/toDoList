@@ -101,14 +101,14 @@ public class ToDoScenario {
 		try {
 			final boolean result = toDoUpdateService.completeTask(todo);
 			if (result) {
-				Logger.log(CLASS_NAME, "getTaskCompleted: タスク完了処理成功");
+				Logger.log(CLASS_NAME, "taskCompleted: タスク完了処理成功");
 			} else {
-				Logger.log(CLASS_NAME, "[Error] getTaskCompleted: タスク完了処理失敗");
+				Logger.log(CLASS_NAME, "[Error] taskCompleted: タスク完了処理失敗");
 			}
 			
 			return "redirect:/";
 		}catch(IllegalArgumentException e) {
-			Logger.log(CLASS_NAME, e + " [Error]  getTaskCompleted: タスク完了処理失敗");
+			Logger.log(CLASS_NAME, e + " [Error]  taskCompleted: タスク完了処理失敗");
 			return "redirect:/";
 		}
 		
